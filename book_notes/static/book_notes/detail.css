@@ -1,0 +1,22 @@
+.form_control {
+  margin-bottom: 1rem;
+  max-width: 32rem;
+}
+
+.form_control label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.35rem;
+}
+
+.form_control input,
+.form_control textarea {
+  width: 100%;
+  padding: 0.5rem;
+  font-family: inherit;
+}
+
+.form_control textarea {
+  min-height: 7rem;
+  display: block;
+}

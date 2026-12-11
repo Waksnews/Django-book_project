@@ -1,0 +1,28 @@
+{% extends 'book_notes/base.html' %}
+{% load static %}
+
+{% block title %}All Books{% endblock %}
+{% block css_file %}
+<link rel="stylesheet" href="{%static 'book_notes/app.css'%}">
+{% endblock %}
+{% block content %}
+    <h1>Books</h1>
+    <ul>
+        {% for book in booked %}
+            <li>
+                <a href="{% url 'book-detail' book.slug %}">
+                    {% if book.cover %}
+                        <img src="{{ book.cover.url }}" alt="{{ book.title }}" width="100">
+                    {% endif %}
+                    <h2>{{ book.title }}</h2>
+                    <p>by {{ book.author }}</p>
+                    {% if book.category %}
+                        <span>{{ book.category.name }}</span>
+                    {% endif %}
+                </a>
+            </li>
+        {% empty %}
+            <li>No books added yet. Add one in Django Admin!</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

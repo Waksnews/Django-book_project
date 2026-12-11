@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Book Notes{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'book_notes/app.css' %}">
+    {% block css_file %}{% endblock %}
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'book-list' %}">All Books</a>
+            <a href="{% url 'saved-books' %}">Saved Books</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
